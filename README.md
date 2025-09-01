@@ -28,13 +28,33 @@
 
 ## Overview
 
-- **Goal:** Transcribe large volumes of Hindi audio and video using distributed GPU resources, and translate the transcriptions to English.
+- **Goal:** Transcribe large volumes of Hindi and English audio/video using distributed GPU resources, and translate the transcriptions to English.
 - **Technologies:**
   - <a href="https://www.snowflake.com/">Snowflake</a> (stages, compute pools, external access integration)
   - <a href="https://www.ray.io/">Ray</a> (distributed data processing)
   - <a href="https://huggingface.co/openai/whisper">OpenAI Whisper</a> (speech-to-text)
   - <a href="https://huggingface.co/">HuggingFace Transformers</a>
   - <a href="https://www.python.org/">Python</a> (Jupyter notebook)
+
+- **Why OpenAI Whisper?**
+  - OpenAI Whisper is a state-of-the-art, multilingual speech recognition model. It is highly accurate for both English and Hindi, robust to accents and background noise, and supports timestamped transcription. This makes it ideal for transcribing diverse video meetings and conversations in the Indian context.
+
+---
+
+## How It Works
+
+1. **Media Upload:**
+   - Users upload audio or video files (e.g., MP4) to a secure Snowflake stage.
+2. **Preprocessing:**
+   - The pipeline downloads video files, extracts audio, and converts them to MP3 format using ffmpeg.
+3. **Distributed Inference:**
+   - Ray is used to distribute the transcription workload across multiple GPU nodes for high throughput.
+   - Each audio file is transcribed using the OpenAI Whisper model (via HuggingFace), supporting both English and Hindi.
+4. **Result Storage:**
+   - Transcriptions are written back to a Snowflake table for further analysis.
+5. **Translation & Analysis:**
+   - Hindi transcriptions are automatically translated to English using Cortex AI (via Snowflake Cortex SQL functions).
+   - The results can then be analyzed for insights, compliance, or business intelligence.
 
 ---
 
